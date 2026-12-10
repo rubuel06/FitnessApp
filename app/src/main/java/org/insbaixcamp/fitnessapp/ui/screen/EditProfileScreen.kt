@@ -30,22 +30,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.insbaixcamp.fitnessapp.ui.component.CalendariPicker
-import org.insbaixcamp.fitnessapp.ui.component.MenuDespegable
+import org.insbaixcamp.fitnessapp.ui.component.MenuDesplegable
+import org.insbaixcamp.fitnessapp.ui.component.formatDate
+import org.insbaixcamp.fitnessapp.ui.component.parseDateToMillis
 import org.insbaixcamp.fitnessapp.ui.theme.FitnessAppTheme
 
-
+// Pantalla d'edició de perfil que permet modificar les dades personals i físiques de l'usuari
 @Composable
 fun EditProfileScreen(
     nom: String,
     email: String,
     dataNaixement: String,
     genere: String,
-    onGuardar: () -> Unit,
+    onGuardar: () -> Unit, // Funció callback que s'executa en prémer el botó "Guardar"
     pes: Double,
     alçada: Double,
     objectius: String
 ) {
-
+    // Estats locals mutables inicialitzats amb els valors rebuts per paràmetre
+    // Permeten editar els camps del formulari sense modificar directament les dades originals fins a guardar
     var nomNou by remember { mutableStateOf(nom) }
     var emailNou by remember { mutableStateOf(email) }
     var dataNaixementNou by remember { mutableStateOf(dataNaixement) }
@@ -54,8 +57,10 @@ fun EditProfileScreen(
     var alçadaNou by remember { mutableStateOf(alçada.toInt().toString()) }
     var pesObjectiuNou by remember { mutableStateOf("55") }
 
+    // Contenidor vertical principal del formulari
     Column(modifier = Modifier.padding(16.dp)) {
 
+        // Capçalera amb la imatge de perfil circular i els botons de gestió de foto
         Row(modifier = Modifier.padding(bottom = 16.dp)) {
             Image(
                 painter = painterResource(R.drawable.ic_launcher_foreground),
@@ -72,7 +77,7 @@ fun EditProfileScreen(
             }
         }
 
-        //Dades personals
+        // --- SECCIÓ: DADES PERSONALS ---
         Text(
             text = "Dades personals",
             style = MaterialTheme.typography.titleMedium,
@@ -80,7 +85,7 @@ fun EditProfileScreen(
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
-        //nom
+        // Camp de text per editar el nom complet
         OutlinedTextField(
             value = nomNou,
             onValueChange = { nomNou = it },
@@ -90,7 +95,7 @@ fun EditProfileScreen(
                 .padding(vertical = 4.dp)
         )
 
-        //email
+        // Camp de text per editar el correu electrònic
         OutlinedTextField(
             value = emailNou,
             onValueChange = { emailNou = it },
@@ -100,18 +105,18 @@ fun EditProfileScreen(
                 .padding(vertical = 4.dp)
         )
 
-        //Data de naixement amb CalendariPicker
+        // Selector de data personalitzat (converteix el text a mil·lisegons per obrir el calendari i viceversa)
         CalendariPicker(
             label = "Data de naixement",
-            selectedDateMillis = dataNaixementNou,
-            onDateSelected = { dataNaixementNou = it },
+            selectedDateMillis = parseDateToMillis(dataNaixementNou),
+            onDateSelected = { dataNaixementNou = formatDate(it) },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp)
         )
 
-        //genere
-        MenuDespegable(
+        // Desplegable per triar el gènere
+        MenuDesplegable(
             label = "Gènere",
             opcions = listOf("Home", "Dona", "Prefereixo no dir-ho"),
             valorSeleccionat = genereNou,
@@ -123,7 +128,7 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Dades físiques
+        // --- SECCIÓ: DADES FÍSIQUES ---
         Text(
             text = "Dades físiques",
             style = MaterialTheme.typography.titleMedium,
@@ -131,13 +136,15 @@ fun EditProfileScreen(
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
+        // Fila amb tres desplegables repartits equitativament (weight 1f cadascun)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            MenuDespegable(
+            // Desplegable d'alçada en centímetres
+            MenuDesplegable(
                 label = "Alçada (cm)",
                 opcions = listOf("150", "155", "160", "165", "170", "175", "180", "185", "190"),
                 valorSeleccionat = alçadaNou,
@@ -145,7 +152,8 @@ fun EditProfileScreen(
                 modifier = Modifier.weight(1f)
             )
 
-            MenuDespegable(
+            // Desplegable de pes actual en quilograms
+            MenuDesplegable(
                 label = "Pes (kg)",
                 opcions = listOf("45", "50", "55", "60", "65", "70", "75", "80", "85", "90"),
                 valorSeleccionat = pesNou,
@@ -153,7 +161,8 @@ fun EditProfileScreen(
                 modifier = Modifier.weight(1f)
             )
 
-            MenuDespegable(
+            // Desplegable del pes objectiu en quilograms
+            MenuDesplegable(
                 label = "Objectiu de pes (kg)",
                 opcions = listOf("45", "50", "55", "60", "65", "70", "75", "80", "85", "90"),
                 valorSeleccionat = pesObjectiuNou,
@@ -164,6 +173,7 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Botó final per confirmar i desar els canvis realitzats
         Button(
             onClick = onGuardar,
             modifier = Modifier.fillMaxWidth()
@@ -171,9 +181,9 @@ fun EditProfileScreen(
             Text("Guardar")
         }
     }
-
 }
 
+// Previsualització de la pantalla a Android Studio amb dades de mostra
 @Preview(showBackground = true)
 @Composable
 fun EditProfileScreenPreview() {

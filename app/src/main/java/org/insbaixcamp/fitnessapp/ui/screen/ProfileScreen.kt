@@ -28,24 +28,26 @@ import androidx.compose.ui.unit.sp
 import org.insbaixcamp.fitnessapp.R
 import org.insbaixcamp.fitnessapp.ui.theme.FitnessAppTheme
 
+// Pantalla de visualització del perfil de l'usuari (només lectura)
 @Composable
 fun ProfileScreen(
     nom: String,
     email: String,
     dataNaixement: String,
     genere: String,
-    onEditar: () -> Unit,
+    onEditar: () -> Unit, // Callback preparat per navegar a la pantalla d'edició del perfil
     pes: Double,
     alçada: Double,
     objectius: String
 ) {
+    // Contenidor vertical principal amb tots els elements centrats horitzontalment
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Imatge de perfil
+        // --- CAPÇALERA: FOTO DE PERFIL, NOM I CORREU ---
         Image(
             painter = painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = null,
@@ -57,13 +59,15 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Nom i Email
+        // Nom complet de l'usuari en negreta
         Text(
             text = nom,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
+
+        // Adreça de correu electrònic en gris
         Text(
             text = email,
             fontSize = 16.sp,
@@ -73,17 +77,24 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // --- TARGETA DE DADES PERSONALS I BIOMÈTRIQUES ---
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
+                // Tres columnes repartides equitativament (weight 1f cadascuna)
                 Row(modifier = Modifier.fillMaxWidth()) {
+                    // Columna 1: Data de naixement
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Data Naixement", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         Text(dataNaixement, fontSize = 14.sp)
                     }
+
+                    // Columna 2: Gènere (mostra un text per defecte si ve buit)
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Gènere", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         Text(genere.ifEmpty { "No especificat" }, fontSize = 14.sp)
                     }
+
+                    // Columna 3: Alçada en metres
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Alçada", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         Text("$alçada m", fontSize = 14.sp)
@@ -94,7 +105,7 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Secció "Objectiu" alineada a la part esquerra
+        // --- SECCIÓ: OBJECTIU PRINCIPAL ---
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.Start
@@ -107,6 +118,7 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Targeta amb cantonades arrodonides que destaca la meta de l'usuari
             Card(
                 shape = RoundedCornerShape(12.dp)
             ) {
@@ -121,6 +133,7 @@ fun ProfileScreen(
     }
 }
 
+// Previsualització de la pantalla a l'editor d'Android Studio amb dades de mostra
 @Preview(showBackground = true)
 @Composable
 fun ProfileScreenPreview() {

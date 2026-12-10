@@ -25,58 +25,92 @@ import androidx.compose.ui.unit.sp
 import org.insbaixcamp.fitnessapp.tool.CalculadoraIMC
 import org.insbaixcamp.fitnessapp.ui.theme.FitnessAppTheme
 
+// Pantalla de seguiment de pes i càlcul de l'Índex de Massa Corporal (IMC)
 @Composable
 fun HeightScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
+    // Llista en memòria per anar emmagatzemant els pesos registrats durant la sessió
     val listPes = remember { mutableListOf<Double>() }
+    // Últim pes confirmat en prémer el botó "Guardar pes"
     var pesNou: Double by remember { mutableStateOf(pes) }
+    // Valor temporal del camp de text mentre l'usuari escriu
     var _pes: Double by remember { mutableStateOf(pes) }
 
     Column(Modifier.fillMaxHeight()) {
-        Row(Modifier
-            .fillMaxWidth()
-            .padding(4.dp).wrapContentHeight()) {
-            Card(Modifier
+
+        // --- FILA SUPERIOR: 3 TARGETES INFORMATIVES ---
+        Row(
+            Modifier
+                .fillMaxWidth()
                 .padding(4.dp)
-                .weight(1f)) {
-                Column(modifier = Modifier
+                .wrapContentHeight()
+        ) {
+            // Targeta 1: Mostra el pes actual de l'usuari
+            Card(
+                Modifier
                     .padding(4.dp)
-                    .wrapContentHeight()) {
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(4.dp)
+                        .wrapContentHeight()
+                ) {
                     Text("Pes actual")
                     Text("$pes Kg", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            Card(Modifier
-                .padding(4.dp)
-                .weight(1f)) {
-                Column(modifier = Modifier
-                    .padding(8.dp)
-                    .wrapContentHeight()) {
+
+            // Targeta 2: Mostra el pes objectiu que vol assolir
+            Card(
+                Modifier
+                    .padding(4.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(8.dp)
+                        .wrapContentHeight()
+                ) {
                     Text("Pes objectiu")
                     Text("$pesObjectiu Kg", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            Card(Modifier
-                .padding(4.dp)
-                .weight(1f)) {
-                Column(modifier = Modifier
+
+            // Targeta 3: Calcula i mostra l'IMC mitjançant la classe utilitària CalculadoraIMC
+            Card(
+                Modifier
                     .padding(4.dp)
-                    .wrapContentHeight()) {
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(4.dp)
+                        .wrapContentHeight()
+                ) {
                     Text("IMC")
                     val imc = CalculadoraIMC.calcularIMC(pes, alçada)
                     Text("$imc ", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
+
+        // --- SECCIÓ: REGISTRE D'UN NOU PES ---
         Text(
             text = "Registrar un nou pes",
             Modifier.padding(top = 16.dp)
         )
+
+        // Camp de text per introduir el nou pes; converteix l'entrada a Double de forma segura
         OutlinedTextField(
             label = { Text(text = "Nou pes kg") },
             onValueChange = { _pes = it.toDoubleOrNull() ?: _pes },
             value = _pes.toString(),
-            modifier = Modifier.padding(8.dp).fillMaxWidth()
+            modifier = Modifier
+                .padding(8.dp)
+                .fillMaxWidth()
         )
+
+        // Botó que confirma el valor introduït i l'afegeix a l'historial de la sessió
         Button(
             onClick = {
                 pesNou = _pes
@@ -88,13 +122,23 @@ fun HeightScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
         ) {
             Text(text = "Guardar pes")
         }
+
+        // --- SECCIÓ: GRÀFICA D'EVOLUCIÓ ---
         Text(
             text = "Evolució del pes",
             Modifier.padding(top = 16.dp, start = 8.dp)
         )
+
+        // Contenidor reservat per dibuixar el gràfic d'evolució del pes
         Card(modifier = Modifier.padding(8.dp)) {
-            Box(modifier = Modifier.fillMaxWidth().height(150.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(150.dp)
+            )
         }
+
+        // --- SECCIÓ: LLISTA DE REGISTRES ANTERIORS ---
         Text(
             text = "Ultims registres",
             Modifier.padding(top = 16.dp, start = 8.dp)
@@ -102,6 +146,7 @@ fun HeightScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
     }
 }
 
+// Previsualització de la pantalla a l'editor d'Android Studio amb valors de prova
 @Preview(showBackground = true)
 @Composable
 fun TrackingScreenPreview() {
