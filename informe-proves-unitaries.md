@@ -168,6 +168,15 @@ Resultat després del canvi: En afegir !pes.isFinite(), passen les 2 proves en v
 
 Aqui surten les 15 proves correctament executades.
 
+
+### Resum d'execució
+* **Proves executades:** 15
+* **Proves correctes:** 15
+* **Proves fallides:** 0
+
+### Limitació de les proves realitzades
+Aquestes proves són purament unitàries i s'executen sobre la JVM; per tant, només validen la lògica interna de càlcul del mètode `calcularIMC` de manera aïllada. No comproven la interfície gràfica (UI), ni si els camps de text de la pantalla accepten lletres o símbols en lloc de números, ni la navegació o el comportament real de l'aplicació en un dispositiu Android.
+
 ## 7. Lliurament (10 minuts)
 
 Lliura l’enllaç al repositori i a la branca de treball, els fitxers Kotlin modificats i un informe `informe-proves-unitaries.md` amb:
