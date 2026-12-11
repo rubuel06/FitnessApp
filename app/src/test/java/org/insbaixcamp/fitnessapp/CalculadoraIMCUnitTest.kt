@@ -142,4 +142,21 @@ class CalculadoraIMCUnitTest {
         assertEquals(0.0, resultat, 0.000001)
     }
 
+
+
+
+    //Activitat 4
+
+    @Test
+    fun testCalcularIMC_PesNaN() {
+        val resultat = CalculadoraIMC.calcularIMC(Double.NaN, 172)
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun testCalcularIMC_PesInfinitPositiu() {
+        val resultat = CalculadoraIMC.calcularIMC(Double.POSITIVE_INFINITY, 172)
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
 }

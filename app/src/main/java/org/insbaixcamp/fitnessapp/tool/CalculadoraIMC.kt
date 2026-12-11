@@ -11,8 +11,9 @@ class CalculadoraIMC {
         // Calcula l'Índex de Massa Corporal (IMC) amb dos decimals a partir del pes (kg) i l'alçada (cm)
         fun calcularIMC(pes: Double, alçada: Int): Double {
             // Si l'alçada és zero/negativa o el pes és negatiu, retornem 0.0 per evitar errors
-            if (alçada <= 0 || pes < 0) return 0.0
-
+            if (!pes.isFinite() || pes <= 0.0 || alçada <= 0) {
+                return 0.0
+            }
             // Convertim l'alçada de centímetres a metres (ex: 170 cm -> 1.70 m)
             val alturaMetros = alçada.toDouble() / 100
 
