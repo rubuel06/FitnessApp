@@ -61,14 +61,19 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
+      - name: Activar acceleració KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: Executar proves instrumentades en emulador
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 24
+          api-level: 29
           target: default
           arch: x86_64
-          emulator-boot-timeout: 900
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -memory 2048
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
           disable-animations: true
           script: ./gradlew :app:connectedDebugAndroidTest --no-configuration-cache
 
