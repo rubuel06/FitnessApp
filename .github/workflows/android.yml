@@ -47,7 +47,7 @@ jobs:
 
   proves-integracio:
     name: Proves d'integració
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: [unit-tests, android-lint]
 
     steps:
@@ -64,10 +64,11 @@ jobs:
       - name: Executar proves instrumentades en emulador
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 24
           target: default
-          arch: arm64-v8a
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim
+          arch: x86_64
+          emulator-boot-timeout: 900
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -memory 2048
           disable-animations: true
           script: ./gradlew :app:connectedDebugAndroidTest --no-configuration-cache
 
