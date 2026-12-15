@@ -24,8 +24,27 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Donar permisos a Gradle
-        run: chmod +x gradlew
 
       - name: Executar proves unitàries
         run: ./gradlew :app:testDebugUnitTest
+
+        android-lint:
+          name: Android Lint
+          runs-on: ubuntu-latest
+
+          steps:
+            - name: Descarregar el codi
+              uses: actions/checkout@v5
+
+            - name: Configurar Java
+              uses: actions/setup-java@v5
+              with:
+                distribution: 'temurin'
+                java-version: '17'
+                cache: 'gradle'
+
+            - name: Donar permisos a Gradle
+              run: chmod +x gradlew
+
+            - name: Executar anàlisi Lint
+              run: ./gradlew :app:lintDebug
