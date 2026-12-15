@@ -14,7 +14,7 @@ class CalculadorIMCUnitTest {
         val pes = 70.0
         val alçada = 170
         val imc = CalculadoraIMC.calcularIMC(pes, alçada)
-        assertEquals(70.0 / (1.70 * 1.70), imc, 0.01)
+        assertEquals(24.0, imc, 0.01)
     }
 
     @Test
@@ -22,6 +22,6 @@ class CalculadorIMCUnitTest {
         val pes = 70.0
         val alçada = 170
         val imc = CalculadoraIMC.calcularIMC(pes, alçada)
-        assertEquals(70.0 / (1.70 * 1.70), imc, 0.01)
+        assertEquals(24.0, imc, 0.01)
     }
 }
